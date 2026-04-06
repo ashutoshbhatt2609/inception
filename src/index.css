@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* ============================================
+   CIVICPULSE — Dark civic dashboard aesthetic
+   Ported from Dexter-Incseption visual language
+   ============================================ */
+
+@theme {
+  --font-heading: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-bg: #0b0b0b;
+  --color-bg-warm: #131313;
+  --color-bg-card: #1a1a1a;
+  --color-bg-dark: #080808;
+  --color-bg-darker: #040404;
+
+  --color-primary: #38bdf8;
+  --color-primary-light: #67d3ff;
+  --color-primary-lighter: #7dd3fc;
+  --color-primary-dark: #0ea5e9;
+  --color-primary-glow: rgba(56, 189, 248, 0.28);
+
+  --color-accent: #34d399;
+  --color-accent-warm: #10b981;
+  --color-accent-gold: #fbbf24;
+
+  --color-text-main: #f3f6fb;
+  --color-text-secondary: #9aa8bc;
+  --color-text-muted: #74839a;
+  --color-text-light: #f3f6fb;
+}
+
+:root {
+  --cp-bg: #0b0b0b;
+  --cp-card: #1a1a1a;
+  --cp-card-soft: #202020;
+  --cp-text: #f3f6fb;
+  --cp-muted: #9aa8bc;
+  --cp-blue: #38bdf8;
+  --cp-green: #34d399;
+  --cp-amber: #fbbf24;
+}
+
+/* --- Base Reset --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cp-bg);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(52, 211, 153, 0.1), transparent 42%),
+    linear-gradient(180deg, #0d0d0d 0%, #070707 100%);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* --- Custom Utilities / Animations --- */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 1; height: 40px; }
+  50% { opacity: 0.4; height: 24px; }
+}
+
+@keyframes particle-float {
+  0% { opacity: 0; transform: translateY(0) scale(0); }
+  20% { opacity: 0.5; transform: translateY(-40px) scale(1); }
+  80% { opacity: 0.3; transform: translateY(-120px) scale(0.6); }
+  100% { opacity: 0; transform: translateY(-180px) scale(0); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--color-primary-glow); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 8px transparent; }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(19, 19, 19, 0.72);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow ring */
+.glow-ring {
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.2), 0 0 80px rgba(56, 189, 248, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--cp-blue), var(--cp-green), var(--cp-amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
